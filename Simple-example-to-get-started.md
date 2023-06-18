@@ -3,6 +3,10 @@
 
 // Simple example to get started
 
+// This can be run by a cronjob for example (no need to time it exactly,
+// just run it often enough). It checks if the already existing certificate
+// needs to be renewed before making any connection to the CA
+
 // Require ACMECert
 require 'ACMECert/ACMECert.php';
 use skoerfgen\ACMECert\ACMECert;
@@ -37,7 +41,7 @@ if (!file_exists(__DIR__.'/account_key.pem')){
   // Registration succeeded, save key to account_key.pem
   file_put_contents(__DIR__.'/account_key.pem',$key); 
 }else{
-  // load new key into ACMECert
+  // load existing account key into ACMECert
   $ac->loadAccountKey('file://'.__DIR__.'/account_key.pem');
 }
 
