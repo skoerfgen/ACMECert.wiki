@@ -36,7 +36,7 @@ if (!file_exists(__DIR__.'/account_key.pem')){
   $ac->loadAccountKey($key);
   
   // Register Account Key with CA
-  $ac->register(true);
+  $ac->register(true,'info@example.com');
   
   // Registration succeeded, save key to account_key.pem
   file_put_contents(__DIR__.'/account_key.pem',$key); 
