@@ -12,6 +12,15 @@ use skoerfgen\ACMECert\ACMECert;
 // Let's Encrypt Staging CA
 $ac=new ACMECert('https://acme-staging-v02.api.letsencrypt.org/directory');
 
+// Check if the previous certificate needs to be renewed (if there is one already)
+if (file_exists(__DIR__.'/fullchain.pem')){
+  $days=$ac->getRemainingDays('file://'.__DIR__.'/fullchain.pem');
+  if ($days>30) { // renew 30 days before expiry
+    echo 'Certificate still good, exiting..';
+    exit();
+  } 
+}
+
 // Check if account_key.pem exists. If not generate new key and
 // register it with the CA and save it.
 if (!file_exists(__DIR__.'/account_key.pem')){
