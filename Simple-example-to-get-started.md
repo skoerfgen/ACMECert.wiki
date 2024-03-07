@@ -69,4 +69,6 @@ $fullchain=$ac->getCertificateChain($private_key,$domain_config,$handler);
 // Success! Save the certificate chain and private key
 file_put_contents(__DIR__.'/fullchain.pem',$fullchain);
 file_put_contents(__DIR__.'/private_key.pem',$private_key);
+
+// Reload the webserver
 ```
